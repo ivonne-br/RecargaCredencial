@@ -2,34 +2,123 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="./css/main.css">
     <title>Credencial</title>
 </head>
-<body>
-
-<nav class="navbar bg-body-tertiary">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="./index.html">Inicio</a>
+<body class="app-body">
+<nav class="navbar navbar-expand-lg app-navbar">
+    <div class="container">
+        <a class="navbar-brand fw-semibold" href="./index.html">Recarga Credencial</a>
+        <div class="d-flex gap-2 align-items-center">
+            <div class="text-end small">
+                <div id="session-user" class="fw-semibold">Usuario</div>
+                <div id="session-role" class="text-secondary">Tipo</div>
+            </div>
+            <a class="btn btn-outline-dark btn-sm" href="./alumno.html">Ir a alumnos</a>
+            <a class="btn btn-outline-dark btn-sm" href="/logout">Cerrar sesion</a>
+        </div>
     </div>
 </nav>
 
-<div id="name-or-number" class="container mt-4">
-    <div class="text-center">
-        <form id="search-form">
-            <label>Indica la matrícula de la credencial</label>
-            <input id="terminal" type="text" class="form-control text-center" autocomplete="off">
-            <br>
-            <button class="btn btn-primary" type="submit">Buscar</button>
-        </form>
+<main class="container py-4 py-lg-5">
+    <section class="app-card">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <h1 class="h3 mb-0">Credencial</h1>
+            <div class="d-flex flex-column gap-2 align-items-stretch action-panel">
+                <button id="create-button" class="btn btn-success" type="button">Agregar credencial</button>
+                <button id="edit-button" class="btn btn-outline-primary" type="button">Editar</button>
+                <button id="delete-button" class="btn btn-outline-danger" type="button">Eliminar</button>
+            </div>
+        </div>
+        <ul class="nav nav-pills module-tabs mb-4" id="credencial-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="buscar-credencial-tab" data-bs-toggle="pill" data-bs-target="#buscar-credencial-panel" type="button" role="tab" aria-controls="buscar-credencial-panel" aria-selected="true">Buscar credencial</button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <div class="tab-pane fade show active" id="buscar-credencial-panel" role="tabpanel" aria-labelledby="buscar-credencial-tab" tabindex="0">
+                <form id="search-form" class="row g-3 mt-1">
+                    <div class="col-12 col-lg-6">
+                        <label class="form-label" for="terminal">Matricula</label>
+                        <input id="terminal" type="text" class="form-control" autocomplete="off" placeholder="Ej. A01234567">
+                    </div>
+                    <div class="col-12 col-lg-3 d-grid align-content-end">
+                        <button class="btn btn-primary" type="submit">Buscar credencial</button>
+                    </div>
+                    <div class="col-12 col-lg-3 d-grid align-content-end">
+                        <button id="show-all-button" class="btn btn-outline-primary" type="button" onclick="window.handleShowAllCredenciales && window.handleShowAllCredenciales()">Mostrar todos</button>
+                    </div>
+                </form>
+                <p id="search-feedback" class="form-feedback mt-3"></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="result-panel" class="app-card mt-4 d-none">
+        <div class="section-header">
+            <div>
+                <p class="section-kicker">Resultado</p>
+                <h2 class="h5 mb-0">Datos de la credencial</h2>
+            </div>
+        </div>
+        <div id="result" class="mt-3"></div>
+    </section>
+</main>
+
+<div class="modal fade" id="credencial-create-modal" tabindex="-1" aria-labelledby="credencial-create-modal-label" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content app-card modal-card">
+            <div class="modal-header border-0 pb-0">
+                <div>
+                    <h2 id="credencial-create-modal-label" class="h5 mb-0">Agregar credencial</h2>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body pt-3">
+                <form id="create-form" class="row g-3">
+                    <input id="edit-id" type="hidden">
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="create-matricula">Matricula</label>
+                        <input id="create-matricula" type="text" class="form-control" autocomplete="off" required>
+                    </div>
+                    <div class="col-12 col-md-6 d-grid align-content-end">
+                        <button id="verify-alumno" class="btn btn-outline-secondary" type="button">Verificar alumno</button>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="create-saldo">Saldo</label>
+                        <input id="create-saldo" type="number" min="0" step="0.01" class="form-control" required>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="create-expedicion">Fecha de expedicion</label>
+                        <input id="create-expedicion" type="date" class="form-control" required>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="create-vencimiento">Fecha de vencimiento</label>
+                        <input id="create-vencimiento" type="date" class="form-control" required>
+                    </div>
+                    <div class="col-12">
+                        <div id="linked-alumno" class="info-strip d-none"></div>
+                    </div>
+                    <div class="col-12">
+                        <p id="verify-status" class="form-feedback mb-0"></p>
+                    </div>
+                    <div class="col-12 d-grid d-md-flex justify-content-md-end gap-2">
+                        <a class="btn btn-light border" href="./alumno.html">Registrar alumno</a>
+                        <button id="save-button" class="btn btn-success" type="submit">Guardar credencial</button>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
 </div>
 
-<div id="table" class="container mb-4 mt-3" style="display:none;">
-    <div class="row" id="result"></div>
-</div>
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="./js/security-ui.js"></script>
+<script src="./js/permission-guards.js"></script>
 <script src="./js/credencial.js"></script>
 </body>
 </html>
+

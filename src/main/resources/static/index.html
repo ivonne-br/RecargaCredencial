@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="./css/main.css">
     <title>Inicio</title>
@@ -11,21 +12,33 @@
 <nav class="navbar bg-body-tertiary">
     <div class="container-fluid">
         <a class="navbar-brand">Consultas</a>
+        <div class="d-flex gap-2 align-items-center">
+            <div class="text-end small">
+                <div id="session-user" class="fw-semibold">Usuario</div>
+                <div id="session-role" class="text-secondary">Tipo</div>
+            </div>
+            <a class="btn btn-outline-dark btn-sm" href="/logout">Cerrar sesion</a>
+        </div>
     </div>
 </nav>
 
 <div class="container mt-4">
     <div class="row justify-content-center">
         <div class="col-12 col-md-6 text-center">
-            <p>Selecciona una opción:</p>
+            <p>Selecciona una opcion:</p>
             <div class="d-grid gap-2">
-                <a class="btn btn-warning" href="./alumno.html">Buscar alumno</a>
-                <a class="btn btn-primary" href="./credencial.html">Buscar credencial</a>
+                <a class="btn btn-warning" href="./alumno.html">Buscar y agregar alumno</a>
+                <a class="btn btn-primary" href="./credencial.html">Buscar y agregar credencial</a>
+                <a class="btn btn-success" href="./recarga.html">Buscar y agregar recarga</a>
+                <a class="btn btn-dark" href="./transaccion.html">Buscar y agregar transaccion</a>
+                <a class="btn btn-outline-dark" href="./integracion.html">Proyecto final: integracion de APIs</a>
             </div>
         </div>
     </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="./js/security-ui.js"></script>
 </body>
 </html>
+

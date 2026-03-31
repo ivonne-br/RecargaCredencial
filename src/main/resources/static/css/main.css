@@ -1,3 +1,262 @@
-#table {
-    display: none;
+:root {
+    --app-bg: #f5f5f5;
+    --card-bg: #ffffff;
+    --card-border: #d9d9d9;
+    --text-main: #212529;
+    --text-soft: #6c757d;
+    --accent-main: #0d6efd;
+    --accent-success: #198754;
+    --accent-error: #dc3545;
+}
+
+body {
+    background: var(--app-bg);
+    color: var(--text-main);
+}
+
+body.app-body {
+    min-height: 100vh;
+    background: var(--app-bg);
+    color: var(--text-main);
+}
+
+.app-navbar {
+    background: #ffffff;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.hero-card,
+.app-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.hero-card,
+.app-card,
+.modal-card {
+    padding: 1.25rem;
+}
+
+.modal-card {
+    border-radius: 10px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.module-tabs .nav-link {
+    color: var(--text-main);
+    border: 1px solid var(--card-border);
+    background: #f8f9fa;
+    font-weight: 600;
+}
+
+.module-tabs .nav-link.active {
+    background: var(--accent-main);
+    border-color: var(--accent-main);
+    color: #fff;
+}
+
+.eyebrow,
+.section-kicker {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-soft);
+    margin-bottom: 0.4rem;
+}
+
+.form-control,
+.form-select {
+    min-height: 44px;
+    border-radius: 8px;
+}
+
+.btn {
+    border-radius: 8px;
+}
+
+.form-feedback {
+    margin: 0;
+    min-height: 1.5rem;
+    color: var(--text-soft);
+    font-size: 0.95rem;
+}
+
+.form-feedback.is-success {
+    color: var(--accent-success);
+}
+
+.form-feedback.is-error {
+    color: var(--accent-error);
+}
+
+.detail-grid {
+    display: grid;
+    gap: 0.85rem;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.detail-item,
+.stack-item,
+.integration-team-card {
+    background: #fff;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 0.9rem;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.detail-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--text-soft);
+}
+
+.detail-value {
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.empty-state {
+    padding: 1rem;
+    border: 1px dashed var(--card-border);
+    border-radius: 8px;
+    background: #fafafa;
+    color: var(--text-soft);
+}
+
+.feature-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.feature-card,
+.feature-alumno,
+.feature-credencial {
+    background: #fff;
+}
+
+.info-strip {
+    background: #f8f9fa;
+    color: var(--text-main);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+}
+
+.stack-list {
+    display: grid;
+    gap: 0.85rem;
+}
+
+.stack-item {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+.action-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: end;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+}
+
+.action-row .btn {
+    min-height: auto;
+}
+
+.action-panel {
+    width: 100%;
+    max-width: 220px;
+}
+
+.integration-hero {
+    background: #ffffff;
+    color: var(--text-main);
+}
+
+.integration-hero .text-secondary,
+.integration-hero .eyebrow,
+.integration-hero .section-kicker {
+    color: var(--text-soft) !important;
+}
+
+.integration-sidecard {
+    background: #f8f9fa;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.integration-api-list {
+    padding-left: 1.1rem;
+    margin-bottom: 0;
+}
+
+.integration-flag {
+    width: 88px;
+    height: 58px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--card-border);
+}
+
+.integration-map {
+    width: 100%;
+    min-height: 340px;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background: #f8f9fa;
+}
+
+.integration-links {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.integration-team-list {
+    display: grid;
+    gap: 0.85rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.integration-team-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.integration-team-badge {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+@media (max-width: 767px) {
+    .hero-card,
+    .app-card,
+    .modal-card {
+        padding: 1rem;
+    }
+
+    .action-panel {
+        max-width: none;
+    }
 }
